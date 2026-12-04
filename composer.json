@@ -20,7 +20,7 @@
     "security",
     "login"
   ],
-  "homepage": "https://docs.localzet.com/triangle/oauth",
+  "homepage": "https://triangle.localzet.com/plugins/oauth",
   "license": "AGPL-3.0-or-later",
   "authors": [
     {

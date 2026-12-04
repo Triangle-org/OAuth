@@ -57,7 +57,7 @@ $profile = $result->getUserProfile();
 
 Если передать HTTP-клиент явно через конструктор адаптера или `setHttpClient()`, будет использован именно он; `http_client_options` применяется, когда адаптер создаёт клиент самостоятельно.
 
-`authenticate()` returns an Engine response while starting authorization and the provider adapter after authentication. Keep client secrets in environment configuration. Provider-specific options and examples are in the [Triangle OAuth documentation](https://docs.localzet.com/triangle/oauth).
+`authenticate()` returns an Engine response while starting authorization and the provider adapter after authentication. Keep client secrets in environment configuration. Provider-specific options and examples are in the [Triangle OAuth documentation](https://triangle.localzet.com/plugins/oauth).
 
 For HTTP client settings, use the provider option `http_client_options` supported by Localzet HTTP Client 3, for example `['timeout' => 10]` or a TLS `context`. The old `curl_options` setting is unsupported by HTTP Client 3.
 
@@ -98,6 +98,6 @@ if ($result instanceof \Triangle\Engine\Response) {
 $profile = $result->getUserProfile();
 ```
 
-`authenticate()` returns an Engine response to start authorization and the provider adapter after authentication. Keep client secrets in environment configuration. See the [Triangle OAuth documentation](https://docs.localzet.com/triangle/oauth) for provider-specific options and examples.
+`authenticate()` returns an Engine response to start authorization and the provider adapter after authentication. Keep client secrets in environment configuration. See the [Triangle OAuth documentation](https://triangle.localzet.com/plugins/oauth) for provider-specific options and examples.
 
 Use the provider option `http_client_options` for Localzet HTTP Client 3, such as `['timeout' => 10]` or TLS `context` settings. The old `curl_options` option is not supported by HTTP Client 3.
