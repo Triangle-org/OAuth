@@ -63,6 +63,8 @@ final class OAuthTestStorage implements StorageInterface
 
 final class OAuthTestHttpClient extends HttpClient
 {
+    public array $requestedUrls = [];
+
     public function __construct(private ResponseInterface $response)
     {
     }
@@ -74,6 +76,7 @@ final class OAuthTestHttpClient extends HttpClient
         array $headers = [],
         array $options = [],
     ) {
+        $this->requestedUrls[] = $url;
         return $this->response;
     }
 }
@@ -167,3 +170,31 @@ if ($injectedAdapter->getHttpClient() !== $injectedHttpClient) {
 }
 
 echo "OAuth HTTP client configuration and injection passed.\n";
+
+$steamHttpClient = new OAuthTestHttpClient(new HttpResponse(
+    200,
+    [],
+    json_encode(['response' => ['players' => [['personaname' => 'Steam test user']]]], JSON_THROW_ON_ERROR),
+));
+$steam = new Triangle\OAuth\Provider\Steam(
+    [
+        'callback' => 'https://app.example.test/oauth/callback',
+        'keys' => ['secret' => 'steam-test-key'],
+    ],
+    $steamHttpClient,
+    new OAuthTestStorage(),
+    new Logger('oauth-test-steam', [new NullHandler()]),
+);
+$steam->getUserProfileWebAPI('steam-test-key', '76561198000000000');
+$steamApiUrl = $steamHttpClient->requestedUrls[0] ?? '';
+
+if (!str_starts_with($steamApiUrl, 'https://api.steampowered.com/ISteamUser/GetPlayerSummaries/v0002/?')) {
+    throw new RuntimeException('Steam Web API requests must use HTTPS.');
+}
+
+parse_str((string)parse_url($steamApiUrl, PHP_URL_QUERY), $steamApiQuery);
+if (($steamApiQuery['key'] ?? null) !== 'steam-test-key') {
+    throw new RuntimeException('Steam Web API request must include the configured API key.');
+}
+
+echo "Steam Web API HTTPS transport passed.\n";
